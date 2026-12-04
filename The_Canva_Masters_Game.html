@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AETHER TECH | The Canva Masters</title>
+<style>
+:root{--bg:#071321;--panel:#10243a;--panel2:#142b40;--line:#29445d;--mint:#55e6c1;--gold:#f5ca67;--white:#f4f8fc;--muted:#a9c1d6;--red:#ff7c85}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#17415a 0,#071321 48%,#050c16 100%);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--white);display:flex;justify-content:center;padding:24px}
+button{font:inherit;cursor:pointer}.app{width:min(900px,100%)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--mint)}.tag{font-size:11px;letter-spacing:1.5px;color:var(--mint);border:1px solid #2b7769;border-radius:99px;padding:7px 12px}
+.hero,.game,.result{background:linear-gradient(145deg,rgba(16,36,58,.98),rgba(9,25,42,.98));border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 70px #0006;overflow:hidden}
+.hero{padding:clamp(22px,5vw,48px);position:relative}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,64px);line-height:.98;margin:14px 0}.hero h1 em{font-style:normal;color:var(--mint)}.sub{color:var(--muted);line-height:1.7;max-width:620px}.orb{position:absolute;width:220px;height:220px;border-radius:50%;right:-55px;top:35px;background:radial-gradient(circle at 35% 35%,#55e6c166,#55e6c100 68%);pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.stat{background:#0b1b2b;border:1px solid var(--line);border-radius:14px;padding:14px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.stat strong{display:block;font-size:25px;margin-top:6px}.mint{color:var(--mint)}.gold{color:var(--gold)}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:24px 0}.level{background:var(--panel2);border:1px solid var(--line);padding:12px 8px;border-radius:13px;text-align:center}.level b{display:block;color:var(--mint);font-size:11px;margin-bottom:6px}.level span{font-size:11px;color:#dce8f2}
+.primary,.secondary{border:0;border-radius:12px;padding:14px 20px;font-weight:800;transition:.2s}.primary{background:var(--mint);color:#062018}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{background:transparent;border:1px solid var(--line);color:var(--muted)}.primary:disabled,.secondary:disabled{opacity:.45;cursor:not-allowed;transform:none}.wide{width:100%}
+.game{padding:clamp(18px,4vw,32px);display:none}.gamehead{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--mint);background:#123c3a;padding:8px 11px;border-radius:99px}.progress{height:7px;background:#263b50;border-radius:20px;margin:18px 0 25px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--mint),#b5f7df);transition:.3s}
+.meta{color:var(--muted);font-size:12px;letter-spacing:1px}.game h2{font-size:clamp(23px,4vw,32px);margin:12px 0 18px}.question{font-size:clamp(19px,3vw,25px);line-height:1.4;background:#0b1b2b;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}.answers{display:grid;gap:10px}.answer{display:flex;align-items:center;gap:13px;text-align:left;width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--white);padding:14px;border-radius:13px;line-height:1.4}.answer:hover:not(:disabled){border-color:var(--mint);background:#18384b}.letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:#29445d;font-weight:800}.answer.correct{border-color:var(--mint);background:#124b40}.answer.wrong{border-color:var(--red);background:#592d3b}.feedback{display:none;padding:16px;border-radius:13px;margin-top:16px;line-height:1.6}.feedback.good{display:block;background:#124b40;border:1px solid #287a68}.feedback.bad{display:block;background:#592d3b;border:1px solid #99505a}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.bottom{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.result{display:none;text-align:center;padding:clamp(24px,6vw,55px)}.trophy{font-size:55px}.result h2{font-size:clamp(30px,6vw,48px);margin:10px}.score{font-size:48px;color:var(--mint);font-weight:900}.rank{display:inline-block;border:1px solid #2b7769;color:var(--mint);border-radius:99px;padding:9px 16px;font-size:12px;font-weight:900;letter-spacing:1px;margin:12px}
+@media(max-width:620px){body{padding:12px}.levels{grid-template-columns:repeat(2,1fr)}.level:last-child{grid-column:span 2}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}.top{align-items:flex-start}.tag{font-size:9px}.actions>*{flex:1}.bottom{gap:8px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand">AETHER <span>TECH</span></div><div class="tag">TRAINING GAME • CANVA</div></header>
+  <section class="hero" id="intro">
+    <div class="orb"></div><div class="eyebrow">WELCOME, FUTURE CREATOR</div>
+    <h1>THE CANVA<br><em>MASTERS</em></h1>
+    <p class="sub">Selesaikan misi, kumpulkan XP, dan buktikan kemampuanmu dalam membuat serta memasarkan produk digital berbasis Canva.</p>
+    <div class="stats">
+      <div class="stat"><small>LEVEL</small><strong>05</strong></div>
+      <div class="stat"><small>QUESTIONS</small><strong>10</strong></div>
+      <div class="stat"><small>STARTING LIVES</small><strong class="gold">♥ ♥ ♥</strong></div>
+    </div>
+    <div class="eyebrow">YOUR MISSION MAP</div>
+    <div class="levels">
+      <div class="level"><b>01</b><span>Design Rookie</span></div>
+      <div class="level"><b>02</b><span>Template Hunter</span></div>
+      <div class="level"><b>03</b><span>Competitor Detective</span></div>
+      <div class="level"><b>04</b><span>Digital Entrepreneur</span></div>
+      <div class="level"><b>05</b><span>Canva Master</span></div>
+    </div>
+    <p class="sub" style="font-size:13px">Aturan permainan: jawaban benar mendapat <b class="mint">+100 XP</b>. Jawaban salah mengurangi satu nyawa. Gunakan satu kali power-up untuk menghilangkan satu opsi yang salah.</p>
+    <button class="primary wide" id="startBtn">▶ &nbsp; MULAI MISI</button>
+  </section>
+
+  <section class="game" id="game">
+    <div class="gamehead"><span class="pill" id="levelPill">LEVEL 01</span><div class="meta">SOAL <b id="qNum">1</b> / 10</div></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="gamehead"><div class="meta" id="levelName">DESIGN ROOKIE</div><div class="meta">♥ <b id="lives">3</b> &nbsp; | &nbsp; XP <b id="xp">0</b></div></div>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="actions">
+      <button class="secondary" id="powerBtn">⚡ POWER-UP: HAPUS 1 OPSI</button>
+      <button class="primary" id="nextBtn" style="display:none">LANJUTKAN →</button>
+    </div>
+    <div class="bottom"><span>AETHER TECH TRAINING SIMULATION</span><span id="scoreLabel">SCORE: 0 XP</span></div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="trophy" id="resultIcon">🏆</div><div class="eyebrow">MISSION REPORT</div>
+    <h2 id="resultTitle">MISSION COMPLETE!</h2>
+    <div class="score" id="finalScore">1000 XP</div>
+    <div class="rank" id="rank">CANVA MASTER</div>
+    <p class="sub" style="margin:15px auto 24px" id="resultText"></p>
+    <button class="primary wide" id="againBtn">↻ &nbsp; MAIN LAGI</button>
+  </section>
+</main>
+<script>
+const questions = [
+{level:"DESIGN ROOKIE",name:"Dasar Desain",q:"Berapa maksimal keluarga font yang disarankan agar desain tetap konsisten?",o:["1 font saja","2–3 keluarga font","5–6 keluarga font","Bebas sebanyak mungkin"],a:1,e:"Modul menyarankan maksimal 2 sampai 3 keluarga font agar desain mudah dibaca dan terlihat profesional."},
+{level:"DESIGN ROOKIE",name:"Dasar Desain",q:"Apa fungsi hierarki visual dalam desain?",o:["Memperbanyak dekorasi","Mengatur elemen berdasarkan tingkat kepentingan","Membuat semua teks sama besar","Menghilangkan informasi pendukung"],a:1,e:"Hierarki visual membantu pembaca mengenali informasi paling penting tanpa harus membaca seluruh isi desain."},
+{level:"TEMPLATE HUNTER",name:"Template Profesional",q:"Fitur Frame di Canva digunakan untuk apa?",o:["Mengunci seluruh halaman","Memasukkan foto atau gambar ke area dengan bentuk tertentu","Menghitung harga produk","Membuat akun toko"],a:1,e:"Frame digunakan untuk memasukkan foto atau gambar ke dalam area dengan bentuk tertentu."},
+{level:"TEMPLATE HUNTER",name:"Template Profesional",q:"Apa yang perlu diperiksa agar template dapat digunakan pembeli?",o:["Teks dapat diedit dan foto dapat diganti","Semua elemen harus terkunci","Warna harus selalu merah","Tidak boleh ada grafik"],a:0,e:"Modul menekankan fungsionalitas: grafik dapat diganti, teks dapat diedit, foto dapat diganti, dan elemen tidak bertumpuk."},
+{level:"COMPETITOR DETECTIVE",name:"Riset Kompetitor",q:"Manakah yang termasuk aspek riset kompetitor?",o:["Warna favorit pembuat saja","Jumlah halaman, kelengkapan, harga, fitur, dan ulasan pembeli","Jumlah teman penjual","Lokasi rumah kompetitor"],a:1,e:"Riset kompetitor melihat desain, jumlah halaman, kelengkapan, harga, fitur, serta ulasan pembeli."},
+{level:"COMPETITOR DETECTIVE",name:"Riset Kompetitor",q:"Apa tujuan mempelajari produk kompetitor?",o:["Menyalin seluruh desainnya","Memahami pasar dan menemukan keunggulan produk sendiri","Menghindari pembuatan produk","Menentukan warna secara acak"],a:1,e:"Informasi kompetitor dapat membantu menentukan keunggulan dan kelengkapan produk yang akan ditawarkan."},
+{level:"DIGITAL ENTREPRENEUR",name:"Bisnis Digital",q:"Manakah contoh produk digital yang dapat diunggah ke Lynk.id sesuai modul?",o:["Template laporan dan panduan PDF","Makanan dan minuman","Peralatan elektronik","Pakaian fisik"],a:0,e:"Modul memberi contoh template Canva, template laporan, presentasi, agenda rapat, checklist, dan panduan PDF."},
+{level:"DIGITAL ENTREPRENEUR",name:"Bisnis Digital",q:"Faktor apa saja yang perlu dipertimbangkan saat menentukan harga?",o:["Warna favorit saja","Waktu pembuatan, kompleksitas, jumlah halaman, kelengkapan, manfaat, harga kompetitor, dan biaya platform","Jumlah pengikut pribadi saja","Nama toko saja"],a:1,e:"Harga mempertimbangkan waktu pembuatan, kompleksitas desain, jumlah halaman, kelengkapan, manfaat, harga kompetitor, dan biaya platform."},
+{level:"CANVA MASTER",name:"Final Boss",q:"Apa perbedaan utama Lynk.id dan Canva Creators?",o:["Keduanya selalu memberi pendapatan tetap","Lynk.id menjual produk sendiri, sedangkan Canva Creators berkontribusi pada ekosistem Canva","Canva Creators hanya untuk membeli template","Lynk.id tidak bisa digunakan untuk produk digital"],a:1,e:"Lynk.id digunakan untuk menjual produk sendiri dengan harga dan pemasaran sendiri. Canva Creators mengikuti mekanisme program dan royalti."},
+{level:"CANVA MASTER",name:"Final Boss",q:"Informasi apa yang sebaiknya dicantumkan pada setiap karya portofolio?",o:["Nama proyek, kategori, tujuan, target pengguna, dan deskripsi singkat","Nama pembuat saja","Harga dan warna saja","Jumlah teman yang melihat"],a:0,e:"Modul M11 menyebutkan lima informasi tersebut untuk menjelaskan setiap karya portofolio."}
+];
+let index=0,score=0,lives=3,answered=false,powerUsed=false,hiddenIndex=-1;
+const $=id=>document.getElementById(id);
+function start(){index=0;score=0;lives=3;answered=false;powerUsed=false;hiddenIndex=-1;$("intro").style.display="none";$("result").style.display="none";$("game").style.display="block";render()}
+function render(){
+ const q=questions[index],lvl=Math.floor(index/2)+1;
+ $("levelPill").textContent="LEVEL 0"+lvl;$("levelName").textContent=q.level;
+ $("qNum").textContent=index+1;$("lives").textContent=lives;$("xp").textContent=score;
+ $("scoreLabel").textContent="SCORE: "+score+" XP";
+ $("progressBar").style.width=(index/10*100)+"%";
+ $("question").innerHTML="<small style='color:var(--mint);font-weight:800;letter-spacing:1px'>"+q.name.toUpperCase()+"</small><br><br>"+q.q;
+ $("answers").innerHTML="";$("feedback").className="feedback";$("feedback").textContent="";
+ q.o.forEach((opt,i)=>{if(i===hiddenIndex)return;const b=document.createElement("button");b.className="answer";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+opt+'</span>';b.onclick=()=>choose(i);$("answers").appendChild(b)});
+ $("nextBtn").style.display="none";$("powerBtn").disabled=powerUsed;$("powerBtn").style.display="inline-block";
+}
+function choose(n){
+ if(answered)return;answered=true;const q=questions[index],correct=n===q.a;
+ if(correct)score+=100;else lives--;
+ [...$("answers").children].forEach((b)=>{const letter=b.querySelector(".letter").textContent.charCodeAt(0)-65;b.disabled=true;if(letter===q.a)b.classList.add("correct");else if(letter===n)b.classList.add("wrong")});
+ $("feedback").className="feedback "+(correct?"good":"bad");
+ $("feedback").innerHTML="<b>"+(correct?"✓ BENAR! +100 XP":"✕ BELUM TEPAT")+"</b><br>"+q.e;
+ $("xp").textContent=score;$("lives").textContent=lives;$("scoreLabel").textContent="SCORE: "+score+" XP";
+ $("powerBtn").style.display="none";$("nextBtn").style.display="inline-block";
+ $("nextBtn").textContent=(index===9||lives===0)?"LIHAT HASIL AKHIR":"LANJUTKAN →";
+}
+function power(){
+ if(powerUsed||answered)return;powerUsed=true;
+ const q=questions[index],wrong=q.o.map((_,i)=>i).filter(i=>i!==q.a);
+ hiddenIndex=wrong[Math.floor(Math.random()*wrong.length)];
+ const buttons=[...$("answers").children];buttons.forEach(b=>{if(b.querySelector(".letter").textContent.charCodeAt(0)-65===hiddenIndex)b.remove()});
+ $("powerBtn").disabled=true;$("powerBtn").textContent="⚡ POWER-UP DIGUNAKAN";
+}
+function next(){if(lives===0||index===9){finish();return}index++;hiddenIndex=-1;answered=false;render()}
+function finish(){
+ $("game").style.display="none";$("result").style.display="block";
+ const perfect=score===1000,passed=lives>0;
+ $("resultIcon").textContent=perfect?"👑":passed?"🏆":"⚡";
+ $("resultTitle").textContent=passed?"MISSION COMPLETE!":"MISSION OVER";
+ $("finalScore").textContent=score+" XP";
+ $("rank").textContent=perfect?"LEGENDARY CANVA MASTER":passed?"CANVA MASTER IN TRAINING":"KEEP PRACTICING";
+ $("resultText").textContent=passed?"Kamu menyelesaikan "+(score/100)+" dari 10 jawaban dengan benar. Terus asah kemampuan desain dan bisnis digitalmu!":"Nyawamu habis sebelum semua tantangan selesai. Pelajari kembali materi dan coba lagi!";
+}
+$("startBtn").onclick=start;$("powerBtn").onclick=power;$("nextBtn").onclick=next;$("againBtn").onclick=start;
+</script>
+</body>
+</html>
